@@ -115,7 +115,7 @@ class UserModel
      */
     public function deleteUser(int $id): bool {
         $pdo = Init::getPDO();
-        $sql = 'DELETE FROM utilisateur WHERE user_id = :id';
+        $sql = 'DELETE FROM user WHERE user_id = :id';
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue('id', $id, PDO::PARAM_INT);
 
