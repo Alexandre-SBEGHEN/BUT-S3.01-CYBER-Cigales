@@ -14,7 +14,7 @@ use App\Core\Init;
 use App\Core\Router;
 
 // Charger automatiquement les classes
-require_once '../src/App/Core/Autoloader.php';
+require_once __DIR__ . '/../src/App/Core/Autoloader.php';
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
