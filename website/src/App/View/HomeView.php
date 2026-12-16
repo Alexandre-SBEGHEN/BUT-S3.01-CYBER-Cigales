@@ -21,7 +21,7 @@ class HomeView {
      * Les noms et les notes encore vides sont ceux qui ne sont
      * pas encore écrits dans la maquette.
      */
-    private const ROOMS = [
+    public const ROOMS = [
             1 => [
                     'name'      => '',
                     'class'     => 'attic',
@@ -142,18 +142,15 @@ class HomeView {
         <button type="button"
                 class="house__room house__room--<?= self::e($room['class']) ?><?= $active ? ' house__room--active' : '' ?>"
                 data-room="<?= $id ?>"
+                onclick="location.href='/minigames?jeu=<?= $id ?>'"
                 aria-pressed="<?= $active ? 'true' : 'false' ?>"
                 aria-controls="room-note">
             <span class="house__room-number" aria-hidden="true"><?= $id ?></span>
             <span class="house__room-object" aria-hidden="true"></span>
             <span class="house__room-copy">
-<?php if ($id !== 5): ?>
-    <small>Épreuve <?= $id ?></small>
-<?php endif; ?>
-                                <strong><?= self::e($room['name']) ?></strong>
-                            </span>
-            <span class="house__explore" aria-hidden="true">Explorer →</span>
-            <span class="sr-only">Pièce <?= $id ?><?= $room['name'] !== '' ? ' : ' . self::e($room['name']) : '' ?></span>
+                            <strong>Mini-jeu <?= $id ?></strong><br>
+                            <span class="button" style="margin-top: 0.5rem; padding: 0.4rem 1.2rem;">Jouer</span>
+            </span>
         </button>
         <?php
     }

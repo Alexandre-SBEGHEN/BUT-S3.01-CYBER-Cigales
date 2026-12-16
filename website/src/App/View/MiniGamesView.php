@@ -5,7 +5,7 @@ namespace App\View;
 /**
  * MiniGamesView.php
  *
- * Affichage de la page des mini jeux.
+ * Affichage d'un mini-jeu.
  *
  * @author Manal BARTAL
  */
@@ -13,84 +13,34 @@ class MiniGamesView {
 
     public function show(): void {
 
+        // /minigames?jeu=2 affiche le mini-jeu 2
+        $jeu = (int) ($_GET['jeu'] ?? 0);
+
         TemplateView::htmlBegin(
-            title: 'MiniGames',
-            description: 'MiniGames',
+            title: 'Mini-jeux',
+            description: 'Les mini-jeux de l’escape game.',
             cssNames: ['reset.css', 'fonts.css', 'main.css']
         );
 
         TemplateView::pageHeader(); ?>
 
-        <main class="minigames">
+        <main class="profil">
+            <div class="container">
 
-            <section class="minigames__hero">
-                <h1>Mini jeux</h1>
-                <p>
-                    Découvrez nos mini-jeux et testez vos connaissances
-                    à travers différentes épreuves.
-                </p>
-            </section>
+                <?php if ($jeu >= 1 && $jeu <= 5): ?>
+                    <h1>Mini-jeu <?= $jeu ?></h1>
+                    <p>Le contenu du mini-jeu <?= $jeu ?> sera ajouté ici.</p>
+                <?php else: ?>
+                    <h1>Aucun mini-jeu choisi</h1>
+                    <p>Choisissez une pièce sur le plan de la maison.</p>
+                <?php endif; ?>
 
-            <section class="minigames__list" id="listeJeux">
+                <a class="btn" style="display: inline-block; margin-top: 1.5rem;" href="/#maison">
+                    Retour à la maison
+                </a>
 
-                <h2>Nos mini-jeux</h2>
-
-                <ul>
-                    <?php
-                    $games = [
-                        ['name' => 'Mini-jeu 1', 'desc' => 'Bientôt disponible...'],
-                        ['name' => 'Mini-jeu 2', 'desc' => 'Bientôt disponible...'],
-                        ['name' => 'Mini-jeu 3', 'desc' => 'Bientôt disponible...'],
-                        ['name' => 'Mini-jeu 4', 'desc' => 'Bientôt disponible...']
-                    ];
-
-                    foreach ($games as $i => $game): ?>
-
-                        <li class="minigames__item">
-                            <h3><?= $game['name'] ?></h3>
-                            <p><?= $game['desc'] ?></p>
-
-                            <?php if ($i === 1): ?>
-                                <button type="button" class="button" onclick="afficherJeu2()">
-                                    Jouer
-                                </button>
-                            <?php endif; ?>
-                        </li>
-
-                    <?php endforeach; ?>
-                </ul>
-
-            </section>
-
-            <section class="minigames__list" id="jeu2" style="display: none;">
-
-                <h2>Mini-jeu 2</h2>
-
-                <div class="minigames__item">
-                    <p>Bienvenue dans la deuxième épreuve !</p>
-
-                    <p>Le contenu du deuxième mini-jeu sera ajouté ici.</p>
-
-                    <button type="button" class="button" onclick="retourJeux()">
-                        Retour aux mini-jeux
-                    </button>
-                </div>
-
-            </section>
-
+            </div>
         </main>
-
-        <script>
-            function afficherJeu2() {
-                document.getElementById('listeJeux').style.display = 'none';
-                document.getElementById('jeu2').style.display = '';
-            }
-
-            function retourJeux() {
-                document.getElementById('listeJeux').style.display = '';
-                document.getElementById('jeu2').style.display = 'none';
-            }
-        </script>
 
         <?php
         TemplateView::pageFooter();
