@@ -131,6 +131,16 @@ class HomeView {
     }
 
     /**
+     * Nom d'une pièce (chaîne vide tant qu'il n'est pas encore écrit).
+     *
+     * @param int $id Numéro de la pièce (1 à 5).
+     * @return string Nom de la pièce.
+     */
+    private static function roomName(int $id): string {
+        return self::ROOMS[$id]['name'];
+    }
+
+    /**
      * Affiche le bouton d'une pièce du plan de la maison.
      *
      * @param int $id Numéro de la pièce (1 à 5).
@@ -138,7 +148,8 @@ class HomeView {
      * @return void
      */
     private static function roomButton(int $id, bool $active): void {
-        $room = self::ROOMS[$id]; ?>
+        $room = self::ROOMS[$id];
+        $name = self::roomName($id); ?>
         <button type="button"
                 class="house__room house__room--<?= self::e($room['class']) ?><?= $active ? ' house__room--active' : '' ?>"
                 data-room="<?= $id ?>"
@@ -150,10 +161,10 @@ class HomeView {
 <?php if ($id !== 5): ?>
     <small>Épreuve <?= $id ?></small>
 <?php endif; ?>
-                                <strong><?= self::e($room['name']) ?></strong>
+                                <strong><?= self::e($name) ?></strong>
                             </span>
             <span class="house__explore" aria-hidden="true">Explorer →</span>
-            <span class="sr-only">Pièce <?= $id ?><?= $room['name'] !== '' ? ' : ' . self::e($room['name']) : '' ?></span>
+            <span class="sr-only">Pièce <?= $id ?><?= $name !== '' ? ' : ' . self::e($name) : '' ?></span>
         </button>
         <?php
     }
