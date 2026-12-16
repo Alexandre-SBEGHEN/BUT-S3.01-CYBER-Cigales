@@ -2,108 +2,113 @@
 ///
 /// Polices du site web
 ///
-/// Les polices utilisées sont des
-/// polices CDN, elles ne sont donc
-/// pas stockées sur le serveur, il y
-/// a donc un gain de place.
+/// Les polices sont auto-hébergées dans
+/// /assets/fonts/<famille>/ (pas de CDN
+/// Google Fonts).
 ///
+/// Seules les polices de la maquette
+/// Figma Make sont déclarées ici :
+/// Playfair Display (titres), Special Elite
+/// (texte), IBM Plex Mono (navigation,
+/// terminal) et Caveat (manuscrit).
+/// Les variables sont dans _palette.scss.
+///
+/// @author Manal BARTAL
+/// @author Kawthar CHAIB EDDOUR
+/// @author Gabriel GOUIN
 /// @author Alexandre SBEGHEN
 
-/* gasoek-one-regular - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Gasoek One';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/assets/fonts/gasoek-one/gasoek-one-v4-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
+/// fonts.scss (ajout)
+///
+/// Polices de la maquette Figma Make, utilisées sur tout le site.
+///
 
-/* plus-jakarta-sans-300italic - latin */
+/* caveat-latin-600.woff2 */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Plus Jakarta Sans';
-  font-style: italic;
-  font-weight: 300;
-  src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-v12-latin-300italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* plus-jakarta-sans-regular - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-v12-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* plus-jakarta-sans-italic - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Plus Jakarta Sans';
-  font-style: italic;
-  font-weight: 400;
-  src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-v12-latin-italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* plus-jakarta-sans-500 - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-v12-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* plus-jakarta-sans-500italic - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Plus Jakarta Sans';
-  font-style: italic;
-  font-weight: 500;
-  src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-v12-latin-500italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-
-/* jetbrains-mono-300 - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 300;
-  src: url('/assets/fonts/jetbrains-mono/jetbrains-mono-v24-latin-300.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* jetbrains-mono-regular - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/assets/fonts/jetbrains-mono/jetbrains-mono-v24-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* jetbrains-mono-500 - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  src: url('/assets/fonts/jetbrains-mono/jetbrains-mono-v24-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* jetbrains-mono-600 - latin */
-@font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'JetBrains Mono';
+  font-display: swap;
+  font-family: 'Caveat';
   font-style: normal;
   font-weight: 600;
-  src: url('/assets/fonts/jetbrains-mono/jetbrains-mono-v24-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('/assets/fonts/caveat/caveat-latin-600.woff2') format('woff2');
 }
-/* jetbrains-mono-700 - latin */
+
+/* caveat-latin-700.woff2 */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'JetBrains Mono';
+  font-display: swap;
+  font-family: 'Caveat';
   font-style: normal;
   font-weight: 700;
-  src: url('/assets/fonts/jetbrains-mono/jetbrains-mono-v24-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('/assets/fonts/caveat/caveat-latin-700.woff2') format('woff2');
 }
-/* jetbrains-mono-800 - latin */
+
+/* ibm-plex-mono-latin-regular.woff2 */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'JetBrains Mono';
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-regular.woff2') format('woff2');
+}
+
+/* ibm-plex-mono-latin-500.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500.woff2') format('woff2');
+}
+
+/* ibm-plex-mono-latin-600.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-600.woff2') format('woff2');
+}
+
+/* playfair-display-latin-700.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/assets/fonts/playfair-display/playfair-display-latin-700.woff2') format('woff2');
+}
+
+/* playfair-display-latin-800.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'Playfair Display';
   font-style: normal;
   font-weight: 800;
-  src: url('/assets/fonts/jetbrains-mono/jetbrains-mono-v24-latin-800.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('/assets/fonts/playfair-display/playfair-display-latin-800.woff2') format('woff2');
+}
+
+/* playfair-display-latin-900.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 900;
+  src: url('/assets/fonts/playfair-display/playfair-display-latin-900.woff2') format('woff2');
+}
+
+/* playfair-display-latin-italic.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 600;
+  src: url('/assets/fonts/playfair-display/playfair-display-latin-italic.woff2') format('woff2');
+}
+
+/* special-elite-latin-regular.woff2 */
+@font-face {
+  font-display: swap;
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/special-elite/special-elite-latin-regular.woff2') format('woff2');
 }

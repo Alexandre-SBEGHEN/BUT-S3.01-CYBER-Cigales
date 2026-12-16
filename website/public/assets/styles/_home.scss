@@ -1,0 +1,1444 @@
+/// _home.scss
+///
+/// Style de la page d'accueil « Le Testament d'Odile Vigenère »,
+/// transcrit depuis la maquette Figma Make.
+///
+/// Toutes les règles sont limitées à <code>main.home</code>
+/// pour ne pas modifier les autres pages qui chargent main.css.
+/// Le fond, les polices, le header et le footer sont désormais
+/// communs à tout le site (main.scss, _header.scss, _footer.scss).
+///
+/// À inclure dans main.scss avec : @use "home";
+///
+/// @author Manal BARTAL
+/// @author Kawthar CHAIB EDDOUR
+/// @author Gabriel GOUIN
+/// @author Alexandre SBEGHEN
+
+@use "palette";
+@use "util";
+
+// Polices de la maquette (déclarées dans fonts.scss, variables dans _palette.scss)
+$SERIF:  palette.$FONT-SERIF;
+$TYPE:   palette.$FONT-TYPE;
+$SHELL:  palette.$SHELL;
+$HAND:   palette.$FONT-HAND;
+
+
+// Texture de grain du dossier (bruit SVG intégré, aucune image à télécharger)
+$NOISE: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+
+// Texture « papier » commune à la lettre, à la carte d'Odile,
+// à la note de pièce et au registre
+@mixin paper {
+  color: palette.$INK;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 18% 25%, rgba(111, 73, 29, 0.12) 0 1px, transparent 2px),
+    linear-gradient(135deg, palette.$PAPER, #EADBB9 55%, palette.$PAPER-DARK);
+  background-size: auto, 18px 21px, auto;
+}
+
+// ---------- Page ----------
+
+main.home {
+  overflow: hidden;
+
+  color: palette.$PARCHMENT;
+  font-family: $TYPE;
+  line-height: 1.5;
+
+  h1, h2, h3 {
+    font-family: $SERIF;
+  }
+
+  a, button, input {
+    &:focus-visible {
+      outline: 3px solid palette.$BRASS;
+      outline-offset: 3px;
+    }
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+
+  .section-index {
+    display: block;
+    margin-bottom: 0.625rem;
+
+    color: palette.$BRASS;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  // ---------- Dossier (hero) ----------
+
+  .dossier {
+    position: relative;
+    min-height: 780px;
+    padding: 5.125rem 6vw 3rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      pointer-events: none;
+      background-image: $NOISE;
+    }
+
+    &__inner {
+      position: relative;
+      max-width: 1250px;
+      margin: 0 auto;
+
+      display: grid;
+      grid-template-columns: minmax(500px, 1.05fr) minmax(440px, 0.95fr);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5.625rem);
+    }
+
+    &__hint {
+      margin: 3rem 0 0;
+
+      color: #9F8B9A;
+      font-size: 8px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+
+      span {
+        display: block;
+        margin-top: 7px;
+
+        color: palette.$BRASS;
+        font-size: 15px;
+      }
+    }
+
+    @include util.tablet {
+      min-height: auto;
+      padding: 3.4375rem 1.25rem 2.5rem;
+
+      &__inner {
+        grid-template-columns: 1fr;
+        gap: 4.375rem;
+      }
+    }
+
+    @include util.phone {
+      padding-top: 2.75rem;
+
+      &__inner {
+        gap: 3.875rem;
+      }
+
+      &__hint {
+        margin-top: 2.1875rem;
+      }
+    }
+  }
+
+  .letter {
+    @include paper;
+
+    position: relative;
+    min-height: 570px;
+    padding: 3.25rem 4rem 3.5rem;
+
+    transform: rotate(-1.2deg);
+    box-shadow:
+      -12px 24px 42px rgba(0, 0, 0, 0.45),
+      1px 2px 0 #F8EBCE inset;
+    clip-path: polygon(0 1%, 99% 0, 100% 98%, 97% 100%, 1% 99%);
+
+    &__pin {
+      position: absolute;
+      top: 18px;
+      right: 23px;
+      color: #7F6744;
+    }
+
+    &__eyebrow {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+
+      span {
+        padding: 0 7px;
+        color: palette.$PURPLE;
+      }
+    }
+
+    &__rule {
+      width: 64px;
+      height: 2px;
+      margin: 1.125rem 0 1.25rem;
+      background-color: palette.$PURPLE;
+    }
+
+    &__title {
+      margin: 0;
+
+      font-size: clamp(46px, 4.25vw, 67px);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    &__intro {
+      max-width: 480px;
+      margin: 1.5rem 0 0.625rem;
+
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    &__quote {
+      margin: 5px 0 1.25rem;
+
+      color: palette.$PURPLE;
+      font: 700 25px/1.05 $HAND;
+      text-align: right;
+      transform: rotate(-2deg);
+    }
+
+    &__actions {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    @include util.tablet {
+      min-height: 0;
+      padding: 2.375rem 1.875rem 3.125rem;
+
+      &__title {
+        font-size: clamp(40px, 11vw, 55px);
+      }
+    }
+
+    @include util.phone {
+      padding: 2rem 1.5rem 3rem;
+      transform: rotate(-0.5deg);
+
+      &__eyebrow {
+        font-size: 8px;
+      }
+
+      &__title {
+        font-size: 41px;
+      }
+
+      &__intro {
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      &__quote {
+        margin: 15px 0 23px;
+        font-size: 21px;
+      }
+
+      &__actions {
+        flex-direction: column;
+      }
+    }
+  }
+
+  .timer {
+    width: 145px;
+    min-height: 68px;
+    padding: 7px 13px;
+
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    grid-template-rows: 1fr 18px;
+    align-items: center;
+
+    border: 1px solid palette.$ALERT;
+    background-color: #111311;
+    color: palette.$ALERT;
+    font-family: $SHELL;
+    box-shadow: inset 0 0 15px rgba(255, 90, 77, 0.08);
+
+    &__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: palette.$ALERT;
+      animation: home-blink 1.1s steps(2) infinite;
+    }
+
+    &__value {
+      font-size: 25px;
+      letter-spacing: 0.04em;
+    }
+
+    &__label {
+      grid-column: 2;
+
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.72;
+    }
+
+    @include util.phone {
+      width: 100%;
+      grid-template-columns: 16px 1fr;
+    }
+  }
+
+  @keyframes home-blink {
+    50% {
+      opacity: 0.15;
+    }
+  }
+
+  .seal-button {
+    flex: 1;
+    padding: 0 22px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(135deg, palette.$PURPLE-LIGHT, #5D1DBD);
+    color: #FFFFFF;
+    font: 700 17px $SERIF;
+    text-decoration: none;
+    box-shadow:
+      0 8px 16px rgba(69, 16, 142, 0.25),
+      inset 0 1px rgba(255, 255, 255, 0.25);
+
+    transition: transform 0.2s, filter 0.2s;
+    &:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    b {
+      font-family: sans-serif;
+      font-weight: 400;
+    }
+
+    @include util.phone {
+      min-height: 56px;
+    }
+  }
+
+  .wax-seal {
+    position: absolute;
+    right: -38px;
+    bottom: -35px;
+    z-index: 4;
+
+    width: 112px;
+    height: 112px;
+    border-radius: 47% 53% 45% 55% / 52% 46% 54% 48%;
+
+    display: grid;
+    place-items: center;
+
+    background: radial-gradient(circle at 36% 31%, #A47AEE 0, #7B39DB 30%, #55209D 67%, #351060 100%);
+    filter: drop-shadow(4px 8px 8px rgba(0, 0, 0, 0.5));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 15px;
+
+      border: 2px solid rgba(238, 220, 255, 0.5);
+      border-radius: 50%;
+      box-shadow:
+        inset 0 0 0 3px rgba(38, 9, 72, 0.25),
+        0 0 0 3px rgba(38, 9, 72, 0.2);
+    }
+
+    span {
+      color: #E4D5FF;
+      font: 900 29px $SERIF;
+      letter-spacing: -0.08em;
+      text-shadow: 0 2px #431573;
+    }
+
+    @include util.phone {
+      right: -13px;
+      bottom: -42px;
+      width: 90px;
+      height: 90px;
+
+      span {
+        font-size: 24px;
+      }
+    }
+  }
+
+  // ---------- Disque de César ----------
+
+  .caesar {
+    position: relative;
+    margin: 0;
+
+    display: grid;
+    place-items: center;
+
+    &__disk {
+      width: min(100%, 550px);
+      overflow: visible;
+      transform: rotate(2deg);
+    }
+
+    &__outer-letter {
+      fill: #392315;
+      font: 700 17px $SERIF;
+    }
+
+    &__inner-letter {
+      fill: #F3E5CB;
+      font: 600 15px $SHELL;
+    }
+
+    &__caption {
+      margin-top: -14px;
+
+      color: #C7AE7B;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+    }
+
+    &__orbit {
+      position: absolute;
+      top: 7%;
+      left: 3%;
+
+      color: palette.$BRASS;
+      font: 700 10px $SHELL;
+      letter-spacing: 0.2em;
+      transform: rotate(-18deg);
+    }
+
+    @include util.tablet {
+      &__disk {
+        width: min(88vw, 510px);
+      }
+
+      &__orbit {
+        left: 8%;
+      }
+    }
+  }
+
+  // ---------- Chapitre I : bienvenue ----------
+
+  .welcome {
+    padding: 6.25rem 6vw 7.5rem;
+
+    border-top: 1px solid rgba(199, 154, 69, 0.25);
+    background:
+      linear-gradient(rgba(20, 12, 19, 0.96), rgba(25, 15, 23, 0.97)),
+      repeating-linear-gradient(90deg, transparent 0 120px, rgba(255, 255, 255, 0.02) 122px 123px);
+
+    &__inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    &__heading {
+      text-align: center;
+
+      h2 {
+        margin: 0;
+
+        font-size: clamp(38px, 4vw, 55px);
+        letter-spacing: -0.03em;
+      }
+
+      > p {
+        margin-top: 12px;
+
+        color: #AA98A1;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+    }
+
+    @include util.phone {
+      padding: 4.875rem 1rem 5rem;
+
+      &__heading {
+        padding: 0 10px;
+
+        h2 {
+          font-size: 37px;
+        }
+      }
+    }
+  }
+
+  // ---------- Cartes d'indices : Odile / Gaston ----------
+
+  .clues {
+    max-width: 960px;
+    margin: 3rem auto 6.25rem;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+
+    &__card {
+      position: relative;
+      min-height: 290px;
+      padding: 2.375rem 2.75rem;
+      overflow: hidden;
+    }
+
+    &__tag {
+      position: absolute;
+      top: 18px;
+      right: -30px;
+
+      width: 145px;
+      padding: 7px;
+
+      font: 600 8px $SHELL;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transform: rotate(35deg);
+
+      &--violet {
+        background-color: palette.$PURPLE;
+        color: #FFFFFF;
+      }
+
+      &--red {
+        background-color: palette.$ALERT;
+        color: #170705;
+      }
+    }
+
+    &__script {
+      position: absolute;
+      right: 35px;
+      bottom: 15px;
+
+      color: rgba(109, 40, 217, 0.12);
+      font: 700 130px $HAND;
+    }
+
+    &__kicker {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    &__title {
+      margin: 22px 0 14px;
+
+      font-size: 29px;
+      line-height: 1.1;
+
+      &--terminal {
+        font: 600 25px/1.3 $SHELL;
+        text-shadow: 0 0 8px rgba(125, 255, 178, 0.35);
+      }
+    }
+
+    &__hand-note {
+      display: inline-block;
+      margin-top: 11px;
+
+      color: palette.$PURPLE;
+      font: 700 20px $HAND;
+      transform: rotate(-3deg);
+    }
+
+    // Carte d'Odile : papier
+    &__card--odile {
+      @include paper;
+
+      transform: rotate(-0.5deg);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.28);
+
+      .clues__text {
+        max-width: 380px;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+    }
+
+    // Carte de Gaston : terminal
+    &__card--gaston {
+      border: 1px solid #26382E;
+      background-color: #0A0F0D;
+      color: palette.$TERMINAL;
+      font-family: $SHELL;
+      box-shadow:
+        0 0 30px rgba(56, 255, 143, 0.08),
+        inset 0 0 30px rgba(0, 0, 0, 0.8);
+
+      .clues__text {
+        max-width: 375px;
+
+        font-size: 10px;
+        line-height: 1.7;
+        opacity: 0.78;
+      }
+    }
+
+    &__scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, palette.$TERMINAL 4px);
+    }
+
+    &__status {
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      opacity: 0.75;
+    }
+
+    &__warning {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 7px 10px;
+
+      border: 1px solid palette.$ALERT;
+      color: palette.$ALERT;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    @include util.tablet {
+      grid-template-columns: 1fr;
+    }
+
+    @include util.phone {
+      margin: 2.5rem 0 4.6875rem;
+      gap: 20px;
+
+      &__card {
+        min-height: 300px;
+        padding: 2.0625rem 1.6875rem;
+      }
+
+      &__title {
+        font-size: 25px;
+      }
+    }
+  }
+
+  // ---------- La Phrase d'Odile ----------
+
+  .phrase {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    margin-bottom: 25px;
+
+    h2 {
+      margin: 0;
+
+      font-size: 39px;
+      letter-spacing: -0.03em;
+    }
+
+    &__text {
+      grid-column: 1;
+
+      color: #91808A;
+      font-size: 10px;
+    }
+
+    &__plates {
+      grid-column: 2;
+      grid-row: 1 / 3;
+
+      display: flex;
+      gap: 7px;
+    }
+
+    &__plate {
+      width: 58px;
+      height: 42px;
+
+      display: grid;
+      place-items: center;
+
+      border: 1px solid #E4C170;
+      border-radius: 3px;
+      background: linear-gradient(#D0A654, #8F672B);
+      color: #342216;
+      font: 600 11px $SHELL;
+      box-shadow:
+        inset 0 0 0 2px rgba(70, 42, 15, 0.2),
+        0 5px 8px rgba(0, 0, 0, 0.25);
+
+      transition: 0.3s;
+
+      &--found {
+        border-color: #AB8BE8;
+        background: linear-gradient(135deg, palette.$PURPLE-LIGHT, palette.$PURPLE);
+        color: #FFFFFF;
+        font-size: 15px;
+      }
+    }
+
+    @include util.phone {
+      grid-template-columns: 1fr;
+      text-align: center;
+
+      &__plates {
+        grid-column: 1;
+        grid-row: auto;
+        justify-content: center;
+        gap: 4px;
+        margin: 17px 0 4px;
+      }
+
+      &__plate {
+        width: 54px;
+        max-width: 18%;
+        height: 38px;
+      }
+    }
+  }
+
+  // ---------- Plan de la maison ----------
+
+  .house-frame {
+    position: relative;
+    padding: 30px;
+
+    border: 1px solid #8F6A32;
+    background-color: #160E15;
+    box-shadow:
+      inset 0 0 0 4px #21151B,
+      inset 0 0 0 5px rgba(199, 154, 69, 0.35),
+      0 18px 35px rgba(0, 0, 0, 0.25);
+
+    &__label {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+
+      padding: 0 16px;
+
+      background-color: #160E15;
+      color: palette.$BRASS;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      white-space: nowrap;
+    }
+
+    @include util.phone {
+      padding: 18px 9px 11px;
+
+      &__label {
+        font-size: 6px;
+      }
+    }
+  }
+
+  .house {
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border: 8px solid #382322;
+    border-bottom-width: 14px;
+    background-color: #241619;
+    box-shadow: 0 0 0 1px #B0813C;
+
+    &__roof {
+      grid-column: 1 / 3;
+      height: 190px;
+      padding: 55px 150px 0;
+
+      background:
+        linear-gradient(145deg, transparent 0 15%, #4B2B2C 15.3% 50%, transparent 50.3%),
+        linear-gradient(215deg, transparent 0 15%, #4B2B2C 15.3% 50%, transparent 50.3%);
+
+      .house__room {
+        width: 100%;
+        height: 135px;
+      }
+    }
+
+    &__room {
+      position: relative;
+      min-height: 178px;
+      padding: 28px 30px;
+      overflow: hidden;
+
+      border: 4px solid #382322;
+      color: #251914;
+      font-family: $TYPE;
+      text-align: left;
+
+      transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.12;
+        background: repeating-linear-gradient(90deg, transparent 0 28px, #432D21 29px 30px);
+      }
+
+      &:hover,
+      &--active {
+        z-index: 2;
+        filter: brightness(1.1);
+        box-shadow: inset 0 0 0 3px palette.$BRASS;
+      }
+
+      &:focus-visible {
+        z-index: 3;
+        outline-offset: -6px;
+      }
+
+      // Couleurs des pièces
+      &--attic {
+        background-color: #8B6D5B;
+      }
+
+      &--office {
+        background-color: #9C7859;
+      }
+
+      &--library {
+        background-color: #66705C;
+        color: #F1E2C5;
+      }
+
+      &--kitchen {
+        background-color: #A89B7A;
+      }
+
+      &--cellar {
+        grid-column: 1 / 3;
+
+        background-color: #4C4B45;
+        color: #E8DAC1;
+      }
+
+      &-number {
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        z-index: 2;
+
+        width: 27px;
+        height: 27px;
+        border: 1px solid #F0CE82;
+        border-radius: 50%;
+
+        display: grid;
+        place-items: center;
+
+        background-color: palette.$BRASS;
+        color: #2A1A15;
+        font: 700 11px $SERIF;
+      }
+
+      &-copy {
+        position: absolute;
+        left: 30px;
+        bottom: 24px;
+        z-index: 2;
+
+        small {
+          display: block;
+          margin-bottom: 4px;
+
+          font-size: 7px;
+          text-transform: uppercase;
+          letter-spacing: 0.15em;
+        }
+
+        strong {
+          font: 700 20px $SERIF;
+        }
+      }
+    }
+
+    &__explore {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      z-index: 3;
+
+      font-size: 7px;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    &__room:hover &__explore,
+    &__room--active &__explore {
+      opacity: 0.65;
+    }
+
+    // Palier où se tient Hash, le chat d'Odile
+    &__landing {
+      min-height: 178px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+
+      border: 4px solid #382322;
+      background-color: #615260;
+      color: #DFCFBB;
+
+      p {
+        font-size: 10px;
+        line-height: 1.65;
+      }
+    }
+
+    @include util.phone {
+      grid-template-columns: 1fr;
+      border-width: 5px;
+
+      &__roof {
+        grid-column: 1;
+        height: 155px;
+        padding: 48px 18px 0;
+
+        background:
+          linear-gradient(145deg, transparent 0 13%, #4B2B2C 13.5% 50%, transparent 50.5%),
+          linear-gradient(215deg, transparent 0 13%, #4B2B2C 13.5% 50%, transparent 50.5%);
+
+        .house__room {
+          height: 105px;
+        }
+      }
+
+      &__room {
+        min-height: 133px;
+        padding: 20px;
+        border-width: 3px;
+
+        &--cellar {
+          grid-column: 1;
+        }
+
+        &-copy {
+          left: 22px;
+          bottom: 18px;
+
+          strong {
+            font-size: 17px;
+          }
+        }
+      }
+
+      &__landing {
+        min-height: 125px;
+        border-width: 3px;
+      }
+    }
+  }
+
+  .cat {
+    position: relative;
+
+    width: 60px;
+    height: 48px;
+    padding-top: 19px;
+    border-radius: 45% 45% 35% 35%;
+
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: #211B21;
+
+    // Oreilles
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: -14px;
+
+      border: 17px solid transparent;
+      border-bottom-color: #211B21;
+    }
+
+    &::before {
+      left: -5px;
+      transform: rotate(-22deg);
+    }
+
+    &::after {
+      right: -5px;
+      transform: rotate(22deg);
+    }
+
+    b {
+      z-index: 2;
+      color: palette.$BRASS;
+      font-size: 10px;
+    }
+
+    // Nez
+    i {
+      position: absolute;
+      left: 29px;
+      bottom: 10px;
+
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background-color: #8E737D;
+    }
+  }
+
+  // ---------- Note retrouvée dans la pièce ----------
+
+  .room-note {
+    @include paper;
+
+    position: relative;
+    min-height: 205px;
+    margin: 30px auto 0;
+    padding: 2.25rem 3rem 2.5rem;
+
+    display: grid;
+    grid-template-columns: 70px 1fr 1.1fr;
+    align-items: center;
+    gap: 30px;
+
+    // Bord inférieur déchiré
+    clip-path: polygon(
+      0 0, 100% 0, 100% 94%, 97% 97%, 94% 94%, 90% 99%, 85% 95%, 80% 99%,
+      74% 95%, 69% 99%, 63% 96%, 58% 100%, 52% 96%, 46% 99%, 40% 95%,
+      34% 99%, 28% 95%, 22% 99%, 16% 95%, 10% 99%, 5% 95%, 0 98%
+    );
+    animation: home-note-in 0.35s ease-out;
+
+    &__number {
+      width: 59px;
+      height: 59px;
+      border: 1px solid palette.$PURPLE;
+      border-radius: 50%;
+
+      display: grid;
+      place-items: center;
+
+      color: palette.$PURPLE;
+      font: 800 19px $SERIF;
+    }
+
+    &__title {
+      margin: 6px 0;
+      font-size: 29px;
+    }
+
+    &__notion {
+      font-size: 10px;
+    }
+
+    &__quote {
+      margin: 0;
+
+      color: palette.$PURPLE;
+      font: 700 22px/1.15 $HAND;
+      transform: rotate(-1deg);
+    }
+
+    &__reflex {
+      grid-column: 2 / 4;
+      padding-top: 14px;
+
+      display: flex;
+      align-items: baseline;
+      gap: 25px;
+
+      border-top: 1px solid rgba(43, 29, 20, 0.25);
+
+      small {
+        font-size: 7px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      p {
+        margin: 0;
+        font-size: 10px;
+      }
+    }
+
+    @include util.phone {
+      padding: 1.75rem 1.5rem 2.5rem;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+
+      &__number {
+        width: 44px;
+        height: 44px;
+      }
+
+      &__title {
+        font-size: 23px;
+      }
+
+      &__quote {
+        grid-column: 1 / 3;
+        padding: 3px 8px;
+        font-size: 21px;
+      }
+
+      &__reflex {
+        grid-column: 1 / 3;
+        display: block;
+
+        p {
+          margin-top: 6px;
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+
+  @keyframes home-note-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  // ---------- Registre des héritiers ----------
+
+  .registry {
+    padding: 6.875rem 6vw;
+
+    display: grid;
+    grid-template-columns: minmax(300px, 400px) minmax(520px, 650px);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(3.125rem, 8vw, 8.125rem);
+
+    background: radial-gradient(circle at 75% 40%, rgba(95, 45, 99, 0.2), transparent 32rem);
+
+    &__intro {
+      h2 {
+        margin: 10px 0 0;
+
+        font-size: clamp(38px, 4vw, 55px);
+        letter-spacing: -0.03em;
+      }
+
+      > p {
+        margin-top: 12px;
+
+        color: #AA98A1;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+    }
+
+    &__ornament {
+      margin-top: 40px;
+
+      color: palette.$BRASS;
+      font-family: serif;
+      letter-spacing: 0.1em;
+    }
+
+    @include util.tablet {
+      grid-template-columns: minmax(0, 650px);
+
+      &__intro {
+        text-align: center;
+      }
+    }
+
+    @include util.phone {
+      padding: 4.875rem 1rem;
+      gap: 2.5rem;
+
+      &__intro {
+        padding: 0 12px;
+
+        h2 {
+          font-size: 37px;
+        }
+      }
+
+      &__ornament {
+        margin-top: 25px;
+      }
+    }
+  }
+
+  .auth-card {
+    @include paper;
+
+    border-left: 11px solid #4B281E;
+    box-shadow: -15px 22px 40px rgba(0, 0, 0, 0.45);
+
+    &__tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      border-bottom: 1px solid rgba(43, 29, 20, 0.25);
+    }
+
+    &__tab {
+      padding: 23px 10px;
+
+      border: 0;
+      background-color: rgba(86, 58, 35, 0.1);
+      color: rgba(43, 29, 20, 0.55);
+      font: 700 15px $SERIF;
+
+      &:first-child {
+        border-right: 1px solid rgba(43, 29, 20, 0.2);
+      }
+
+      &--selected {
+        background-color: transparent;
+        color: palette.$PURPLE;
+        box-shadow: inset 0 -3px palette.$PURPLE;
+      }
+    }
+
+    &__body {
+      padding: 2.125rem 3.125rem 2.375rem;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    &__folio {
+      margin: 0 0 16px;
+
+      font-size: 7px;
+      text-align: right;
+      letter-spacing: 0.15em;
+      opacity: 0.5;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    &__field {
+      display: block;
+      margin: 20px 0;
+
+      span {
+        display: block;
+        margin-bottom: 7px;
+
+        font-size: 8px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      input {
+        display: block;
+        width: 100%;
+        padding: 7px 2px 9px;
+
+        border: 0;
+        border-bottom: 1px solid #7C654C;
+        background-color: transparent;
+        color: #224566;
+        font: 700 21px $HAND;
+
+        &:focus {
+          border-color: palette.$PURPLE;
+        }
+
+        &:focus-visible {
+          outline-color: palette.$PURPLE;
+        }
+
+        &::placeholder {
+          color: rgba(45, 66, 82, 0.45);
+        }
+      }
+    }
+
+    &__forgot {
+      margin: -6px 0 18px;
+      font-size: 9px;
+      text-align: right;
+
+      a {
+        color: palette.$PURPLE;
+      }
+    }
+
+    &__submit {
+      width: 100%;
+      padding: 17px 20px;
+
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+
+      border: 0;
+      background-color: palette.$PURPLE;
+      color: #FFFFFF;
+      font: 700 16px $SERIF;
+      text-decoration: none;
+      box-shadow: 0 7px 14px rgba(67, 21, 130, 0.25);
+
+      transition: filter 0.2s;
+      &:hover {
+        filter: brightness(1.12);
+      }
+
+      &--secondary {
+        margin-top: 12px;
+
+        border: 1px solid palette.$PURPLE;
+        background-color: transparent;
+        color: palette.$PURPLE;
+        box-shadow: none;
+      }
+    }
+
+    &__hello {
+      margin: 10px 0 28px;
+
+      font: 700 28px/1.2 $HAND;
+      text-align: center;
+    }
+
+    &__privacy {
+      margin: 13px 0 0;
+
+      font-size: 7px;
+      text-align: center;
+      opacity: 0.6;
+    }
+
+    &__noscript {
+      padding: 0 0 20px;
+      font-size: 10px;
+      text-align: center;
+
+      a {
+        color: palette.$PURPLE;
+      }
+    }
+
+    @include util.phone {
+      border-left-width: 7px;
+
+      &__tab {
+        padding: 18px 5px;
+        font-size: 12px;
+      }
+
+      &__body {
+        padding: 1.5625rem 1.4375rem 1.875rem;
+      }
+
+      &__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  }
+
+  // Jauge de robustesse du mot de passe
+  .strength {
+    &__label {
+      display: flex;
+      justify-content: space-between;
+
+      font: 600 7px $SHELL;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    &__bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    &__bar {
+      height: 4px;
+      background-color: rgba(43, 29, 20, 0.17);
+
+      &--on {
+        background-color: palette.$PURPLE;
+      }
+    }
+  }
+
+  // Conseil (suspect) de Gaston sous le mot de passe
+  .gaston-tip {
+    margin: 25px 0 18px;
+    padding: 13px 15px;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+
+    background-color: #0A0F0D;
+    color: palette.$TERMINAL;
+    font: 500 8px/1.5 $SHELL;
+    box-shadow: inset 0 0 16px rgba(125, 255, 178, 0.05);
+
+    em {
+      align-self: start;
+      padding: 2px 4px;
+
+      border: 1px solid palette.$ALERT;
+      color: palette.$ALERT;
+      font-size: 6px;
+      font-style: normal;
+    }
+
+    @include util.phone {
+      grid-template-columns: auto 1fr;
+
+      em {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timer__dot,
+    .room-note {
+      animation: none;
+    }
+
+    .seal-button,
+    .house__room,
+    .phrase__plate {
+      transition: none;
+    }
+  }
+}
