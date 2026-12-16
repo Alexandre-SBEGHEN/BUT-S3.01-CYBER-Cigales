@@ -158,28 +158,14 @@ class HomeView {
         <?php
     }
 
+
     /**
-     * Afficher la page d'accueil en HTML.
+     * Affiche la section « Dossier » : lettre d'Odile et disque de César.
      *
      * @return void
      */
-    public function show(): void {
-        $loggedIn = isset($_SESSION['user_id']);
-        $firstName = $loggedIn ? (string) ($_SESSION['user']['first_name'] ?? '') : '';
-
-        // Pièce affichée au chargement, et fragments déjà trouvés
-        $activeId = 1;
-        $visited = [1];
-        $active = self::ROOMS[$activeId];
-        $found = count($visited);
-
-        TemplateView::htmlBegin(
-                'Le Testament d’Odile Vigenère — CYBER Cigales',
-                'Escape game numérique sur la cybersécurité et la cryptographie : explorez la maison d’Odile Vigenère, déjouez les pièges de Gaston et retrouvez la phrase secrète.',
-                ['reset.css', 'fonts.css', 'main.css']
-        );
-        TemplateView::pageHeader(); ?>
-        <main class="home">
+    private static function dossier(): void {
+        ?>
             <!-- ---------- Dossier : lettre d'Odile et disque de César ---------- -->
             <section class="dossier" id="dossier" aria-labelledby="dossier-title">
                 <div class="dossier__inner">
@@ -223,7 +209,19 @@ class HomeView {
                     Faites défiler le dossier <span>↓</span>
                 </p>
             </section>
+        <?php
+    }
 
+    /**
+     * Affiche la section « Chapitre I » : indices, phrase secrète,
+     * plan de la maison et note de la pièce active.
+     *
+     * @param int $activeId Pièce affichée au chargement.
+     * @param int[] $visited Pièces déjà visitées.
+     * @return void
+     */
+    private static function welcome(int $activeId, array $visited): void {
+        ?>
             <!-- ---------- Chapitre I : indices, phrase secrète et plan de la maison ---------- -->
             <section class="welcome" id="maison" aria-labelledby="welcome-title">
                 <div class="welcome__inner">
@@ -266,6 +264,28 @@ class HomeView {
                         </article>
                     </div>
 
+                    <?php
+                    self::phrase($visited);
+                    self::house($activeId);
+                    self::roomNote($activeId);
+                    ?>
+
+                    <!-- Données des pièces lues par /assets/scripts/home.js -->
+                    <script type="application/json" id="rooms-data"><?= json_encode(self::ROOMS, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+                </div>
+            </section>
+        <?php
+    }
+
+    /**
+     * Affiche la phrase d'Odile et ses fragments.
+     *
+     * @param int[] $visited Pièces déjà visitées.
+     * @return void
+     */
+    private static function phrase(array $visited): void {
+        $found = count($visited);
+        ?>
                     <div class="phrase">
                         <div class="phrase__heading">
                             <span class="section-index">Le secret final</span>
@@ -282,7 +302,17 @@ class HomeView {
                             <?php endforeach; ?>
                         </ol>
                     </div>
+        <?php
+    }
 
+    /**
+     * Affiche le plan de la maison.
+     *
+     * @param int $activeId Pièce sélectionnée.
+     * @return void
+     */
+    private static function house(int $activeId): void {
+        ?>
                     <div class="house-frame">
                         <p class="house-frame__label" id="house-label">Plan de la propriété · Cliquez sur une pièce</p>
                         <div class="house" role="group" aria-labelledby="house-label">
@@ -304,7 +334,18 @@ class HomeView {
                             <?php self::roomButton(5, $activeId === 5); ?>
                         </div>
                     </div>
+        <?php
+    }
 
+    /**
+     * Affiche la note retrouvée dans la pièce active.
+     *
+     * @param int $activeId Pièce sélectionnée.
+     * @return void
+     */
+    private static function roomNote(int $activeId): void {
+        $active = self::ROOMS[$activeId];
+        ?>
                     <article class="room-note" id="room-note" aria-live="polite">
                         <p class="room-note__number" id="note-number">0<?= $activeId ?></p>
                         <div class="room-note__main">
@@ -322,12 +363,18 @@ class HomeView {
                             <p id="note-reflex"><?= self::e($active['reflex']) ?></p>
                         </div>
                     </article>
+        <?php
+    }
 
-                    <!-- Données des pièces lues par /assets/scripts/home.js -->
-                    <script type="application/json" id="rooms-data"><?= json_encode(self::ROOMS, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-                </div>
-            </section>
-
+    /**
+     * Affiche la section « Registre des héritiers ».
+     *
+     * @param bool $loggedIn Un utilisateur est-il connecté ?
+     * @param string $firstName Prénom de l'utilisateur connecté.
+     * @return void
+     */
+    private static function registry(bool $loggedIn, string $firstName): void {
+        ?>
             <!-- ---------- Registre des héritiers : connexion / inscription ---------- -->
             <section class="registry" id="registre" aria-labelledby="registry-title">
                 <div class="registry__intro">
@@ -341,7 +388,25 @@ class HomeView {
                     <p class="registry__ornament" aria-hidden="true">◇─────── ⚿ ───────◇</p>
                 </div>
 
-                <?php if ($loggedIn): ?>
+                <?php
+                if ($loggedIn) {
+                    self::loggedCard($firstName);
+                } else {
+                    self::authCard();
+                }
+                ?>
+            </section>
+        <?php
+    }
+
+    /**
+     * Affiche la carte de l'utilisateur connecté.
+     *
+     * @param string $firstName Prénom de l'utilisateur.
+     * @return void
+     */
+    private static function loggedCard(string $firstName): void {
+        ?>
                     <div class="auth-card auth-card--logged">
                         <div class="auth-card__body">
                             <p class="auth-card__folio">REGISTRE · FOLIO 27</p>
@@ -352,7 +417,16 @@ class HomeView {
                             <a class="auth-card__submit auth-card__submit--secondary" href="#maison">Explorer la maison <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
-                <?php else: ?>
+        <?php
+    }
+
+    /**
+     * Affiche les formulaires de connexion et d'inscription.
+     *
+     * @return void
+     */
+    private static function authCard(): void {
+        ?>
                     <div class="auth-card">
                         <div class="auth-card__tabs" role="tablist" aria-label="Connexion ou inscription">
                             <button type="button" class="auth-card__tab auth-card__tab--selected" id="tab-login"
@@ -442,8 +516,34 @@ class HomeView {
                             </p>
                         </noscript>
                     </div>
-                <?php endif; ?>
-            </section>
+        <?php
+    }
+
+    /**
+     * Afficher la page d'accueil en HTML.
+     *
+     * @return void
+     */
+    public function show(): void {
+        $loggedIn = isset($_SESSION['user_id']);
+        $firstName = $loggedIn ? (string) ($_SESSION['user']['first_name'] ?? '') : '';
+
+        // Pièce affichée au chargement, et fragments déjà trouvés
+        $activeId = 1;
+        $visited = [1];
+
+        TemplateView::htmlBegin(
+                'Le Testament d’Odile Vigenère — CYBER Cigales',
+                'Escape game numérique sur la cybersécurité et la cryptographie : explorez la maison d’Odile Vigenère, déjouez les pièges de Gaston et retrouvez la phrase secrète.',
+                ['reset.css', 'fonts.css', 'main.css']
+        );
+        TemplateView::pageHeader(); ?>
+        <main class="home">
+            <?php
+            self::dossier();
+            self::welcome($activeId, $visited);
+            self::registry($loggedIn, $firstName);
+            ?>
         </main>
         <script src="/assets/scripts/home.js" defer></script>
         <?php
