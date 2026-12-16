@@ -17,7 +17,7 @@ class DeleteAccountView{
         <h1> Supprimer mon compte </h1>
         <p> Cette action est <strong> définitive </strong> : ton compte et toutes tes données seront supprimés. </p>
         <p> Veux-tu vraiment continuer ? </p>
-        <form method="POST" action="/delete_account">
+        <form method="POST" action="/delete-account">
             <input type="hidden" name="confirm" value="yes">
             <button type="submit"> Oui, supprimer définitivement mon compte.</button>
         </form>
