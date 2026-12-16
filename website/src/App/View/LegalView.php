@@ -175,7 +175,6 @@ class LegalView {
                         <div>
                             <h2 class="room-note__title" id="<?= $card['id'] ?>-title"><?= $card['title'] ?></h2>
                         </div>
-<?php if (!empty($card['content'])): ?>
                         <div class="infos__item-content">
 <?php foreach ($card['content'] as $j => $paragraph): ?>
 <?php $isList = str_starts_with($paragraph, '<ul>'); ?>
@@ -185,11 +184,8 @@ class LegalView {
 <?php endif; ?>
 <?php endforeach; ?>
                         </div>
-<?php endif; ?>
 <?php if (!is_null($card['footer'])): ?>
-<?php if (!empty($card['content'])): ?>
                         <hr class="infos__item-hr hr">
-<?php endif; ?>
                         <p><?= $card['footer'] ?></p>
 <?php endif; ?>
                     </div>
