@@ -10,136 +10,90 @@
 /// boutons 100 fois dans pleins de
 /// styles différents.
 ///
+/// Couleurs et polices : maquette Figma Make
+/// (voir _palette.scss).
+///
+/// @author Manal BARTAL
+/// @author Kawthar CHAIB EDDOUR
+/// @author Gabriel GOUIN
 /// @author Alexandre SBEGHEN
 
 @use "palette";
 @use "util";
+@use "header";
+@use "footer";
+@use "home";
 
 // ---------- Général ----------
+
+html {
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
 
 body {
   display: flex;
   flex-direction: column;
   min-block-size: 100vh;
 
+  background:
+    radial-gradient(circle at 50% -10%, rgba(112, 58, 92, 0.48), transparent 38rem),
+    radial-gradient(circle at 10% 20%, rgba(88, 39, 81, 0.18), transparent 28rem),
+    linear-gradient(180deg, #3A2433 0%, palette.$BG 45%, #201522 100%);
   background-color: palette.$BG;
   color: palette.$TEXT;
+
+  font-family: palette.$FONT-TYPE;
+  line-height: 1.6;
 }
 
 main {
   flex: 1;
 }
 
-// ---------- Menu de navigation / footer ----------
-
-.navbar {
-  padding: 2rem 4rem;
-
-  background-color: palette.$SURFACE;
-  border-bottom: solid 1px palette.$BORDER;
-
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-
-  font-family: "JetBrains Mono", monospace;
-
-  &__title {
-    color: palette.$TEXT;
-    font-size: 16pt;
-    text-align: center;
-    
-    @include util.mobile {
-      display: none;
-    }
-  }
-
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-  }
-
-  &__item {
-
-    &-link {
-      text-decoration: none;
-      font-size: 14pt;
-
-      color: palette.$TEXT;
-
-      text-align: center;
-
-      &--current {
-        color: palette.$TEXT-DIM;
-
-        &::before {
-          content: "> ";
-        }
-      }
-
-      transition: all 0.2s;
-      &:hover {
-        color: palette.$VIOLET;
-      }
-    }
-  }
-
-  @include util.mobile {
-    padding: 2rem 0.5rem;
-    justify-content: center;
-  }
+// Les boutons et champs de formulaire ne sont pas dans le reset
+// de Meyer : sans cette règle, ils gardent la police du navigateur
+// (Arial) au lieu d'hériter de celle de la page.
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
-.bottom {
-  padding: 1rem 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 1.25rem;
-
-  background-color: palette.$SURFACE;
-  border-top: solid 1px palette.$BORDER;
-
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  // Séparation entre les liens
-  &__item + &__item::before {
-    color: palette.$TEXT-DIM;
-    content: "—";
-    padding: 0 1rem;
-  }
-
-  &__link {
-    text-decoration: none;
-
-    &:hover {
-      color: palette.$TEXT;
-      text-decoration: underline;
-    }
-  }
-
-  &__text {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12pt;
-
-    color: palette.$TEXT-DIM;
-
-    &--tiny {
-      font-size: 9pt;
-    }
-  }
+// Texte lu par les lecteurs d'écran uniquement
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-// ---------- Page Home ----------
+h1, h2, h3 {
+  font-family: palette.$FONT-SERIF;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid palette.$BRASS;
+  outline-offset: 3px;
+}
+
+// Le header, le footer et le lien d'évitement
+// sont stylés dans _header.scss et _footer.scss.
+
+// ---------- Page Home (ancienne version, réutilisée par la page d'erreur) ----------
 
 .hero {
   padding-top: 5rem;
@@ -150,20 +104,23 @@ main {
   align-items: center;
 
   &__title {
-    font-family: "JetBrains Mono", monospace;
-    font-weight: bold;
-    font-size: 32pt;
+    font-family: palette.$FONT-SERIF;
+    font-weight: 900;
+    font-size: clamp(38px, 4vw, 55px);
+    letter-spacing: -0.03em;
+    text-align: center;
   }
 
   &__text {
     padding-top: 1rem;
 
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 15pt;
+    font-family: palette.$FONT-TYPE;
+    font-size: 15px;
+    line-height: 1.7;
 
     text-align: center;
 
-    color: palette.$TEXT_DIM;
+    color: palette.$TEXT-DIM;
   }
 
   &__button {
@@ -179,9 +136,9 @@ main {
   align-items: center;
 
   &__title {
-    font-family: "JetBrains Mono", monospace;
-    font-weight: bold;
-    font-size: 24pt;
+    font-family: palette.$FONT-SERIF;
+    font-weight: 700;
+    font-size: 39px;
   }
 
   &__list {
@@ -197,7 +154,7 @@ main {
 
   &__item {
     padding: 3rem 2rem;
-    border-radius: 16px;
+    border-radius: 4px;
     border: 1px solid palette.$BORDER;
     background-color: palette.$SURFACE;
 
@@ -207,11 +164,11 @@ main {
 
     counter-increment: step;
 
-    font-family: "Plus Jakarta Sans", sans-serif;
+    font-family: palette.$FONT-TYPE;
 
     transition: border-color 0.2s;
     &:hover {
-      border-color: palette.$BLUE;
+      border-color: palette.$BRASS;
     }
 
     &-title {
@@ -220,6 +177,7 @@ main {
 
       &::before {
         content: counter(step) ". ";
+        color: palette.$BRASS;
       }
     }
 
@@ -250,14 +208,14 @@ main {
     max-width: 50rem;
     margin: 0 auto 2rem;
     padding: 2rem;
-    border-radius: 8px;
+    border-radius: 4px;
     background-color: palette.$SURFACE;
     border: 1px solid palette.$BORDER;
-    border-left: 6px solid palette.$VIOLET-DARK;
+    border-left: 6px solid palette.$PURPLE;
 
     &-title {
       margin-bottom: 1rem;
-      font-family: "JetBrains Mono", sans-serif;
+      font-family: palette.$FONT-SERIF;
       font-size: 1.5rem;
       color: palette.$TEXT;
     }
@@ -270,8 +228,8 @@ main {
       margin-bottom: 1rem;
       line-height: 1.6;
       color: palette.$TEXT-DIM;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 12pt;
+      font-family: palette.$FONT-TYPE;
+      font-size: 14px;
     }
 
     &-hr {
@@ -280,32 +238,35 @@ main {
 
     transition: border-color 0.2s;
     &:hover {
-      border-color: palette.$BLUE;
+      border-color: palette.$BRASS;
     }
   }
-
 }
 
 
 // ---------- Divers ----------
 
 .button {
+  display: inline-block;
   padding: 1rem 2rem;
-  border-radius: 24px;
 
-  border: 1px solid palette.$VIOLET;
-  background-color: palette.$VIOLET-DARK;
-  box-shadow: 0 0 16px 2px palette.$VIOLET;
+  border: 0;
+  background: linear-gradient(135deg, palette.$PURPLE-LIGHT, #5D1DBD);
+  box-shadow:
+    0 8px 16px rgba(69, 16, 142, 0.25),
+    inset 0 1px rgba(255, 255, 255, 0.25);
 
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 12pt;
-  font-weight: bold;
+  font-family: palette.$FONT-SERIF;
+  font-size: 17px;
+  font-weight: 700;
   text-decoration: none;
-  color: palette.$TEXT;
+  color: #FFFFFF;
 
-  transition: 0.2s;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
   &:hover {
-    background-color: palette.$VIOLET;
+    transform: translateY(-2px);
+    filter: brightness(1.1);
   }
 }
 
@@ -315,7 +276,397 @@ main {
 }
 
 .link {
-  color: palette.$BLUE;
+  color: palette.$BRASS;
   font-weight: 700;
   text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ---------- Pages de connexion / inscription ----------
+// (LoginView et RegisterView : .auth-page, .auth-box, .auth-form,
+//  .field, .pass-forgot, .submit-btn, .bottom-link, .error-msg)
+
+.auth-page {
+  padding: 5rem 6vw;
+
+  display: grid;
+  place-items: center;
+
+  @include util.phone {
+    padding: 3rem 1rem;
+  }
+}
+
+.auth-box {
+  @include util.paper;
+
+  width: 100%;
+  max-width: 560px;
+  padding: 2.5rem 3rem 2.75rem;
+
+  border-left: 11px solid #4B281E;
+  box-shadow: -15px 22px 40px rgba(0, 0, 0, 0.45);
+
+  h1 {
+    margin-bottom: 1.5rem;
+
+    color: palette.$INK;
+    font-size: clamp(32px, 4vw, 42px);
+    letter-spacing: -0.03em;
+    text-align: center;
+  }
+
+  @include util.phone {
+    padding: 1.75rem 1.5rem 2rem;
+    border-left-width: 7px;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  margin: 0 0 1.25rem;
+
+  label {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    padding: 7px 2px 9px;
+
+    border: 0;
+    border-bottom: 1px solid #7C654C;
+    background-color: transparent;
+    color: #224566;
+    font: 700 21px palette.$FONT-HAND;
+
+    &:focus {
+      border-color: palette.$PURPLE;
+    }
+
+    &:focus-visible {
+      outline-color: palette.$PURPLE;
+    }
+
+    &::placeholder {
+      color: rgba(45, 66, 82, 0.45);
+    }
+  }
+}
+
+.pass-forgot {
+  margin: -0.5rem 0 1.25rem;
+
+  font-size: 11px;
+  text-align: right;
+
+  a {
+    color: palette.$PURPLE;
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 17px 20px;
+
+  border: 0;
+  background-color: palette.$PURPLE;
+  color: #FFFFFF;
+  font: 700 16px palette.$FONT-SERIF;
+  box-shadow: 0 7px 14px rgba(67, 21, 130, 0.25);
+
+  cursor: pointer;
+  transition: filter 0.2s;
+  &:hover {
+    filter: brightness(1.12);
+  }
+}
+
+.bottom-link {
+  margin-top: 1.25rem;
+
+  font-size: 12px;
+  text-align: center;
+
+  a {
+    color: palette.$PURPLE;
+    font-weight: bold;
+  }
+}
+
+.error-msg,
+.error {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+
+  border: 1px solid palette.$ALERT;
+  background-color: rgba(255, 90, 77, 0.1);
+  color: #8E1B12;
+  font-family: palette.$SHELL;
+  font-size: 12px;
+}
+
+.success {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+
+  border: 1px solid #2E8B57;
+  background-color: rgba(46, 139, 87, 0.1);
+  color: #1E5C38;
+  font-family: palette.$SHELL;
+  font-size: 12px;
+}
+
+// Messages affichés hors d'une carte papier (mot de passe oublié…)
+.container > .error,
+.container > .success,
+main > .error,
+main > .success {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main > .error,
+main > .success,
+.container > .error {
+  color: palette.$ALERT;
+}
+
+main > .success,
+.container > .success {
+  color: palette.$SUCCESS;
+}
+
+// ---------- Mot de passe oublié / réinitialisation ----------
+// (ForgotPasswordView et ResetPasswordView : .container)
+
+.container {
+  @include util.paper;
+
+  max-width: 560px;
+  margin: 5rem auto;
+  padding: 2.5rem 3rem 2.75rem;
+
+  border-left: 11px solid #4B281E;
+  box-shadow: -15px 22px 40px rgba(0, 0, 0, 0.45);
+
+  h1 {
+    margin-bottom: 1.5rem;
+
+    font-size: clamp(30px, 4vw, 40px);
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 7px 2px 9px;
+
+    border: 0;
+    border-bottom: 1px solid #7C654C;
+    background-color: transparent;
+    color: #224566;
+    font: 700 21px palette.$FONT-HAND;
+
+    &::placeholder {
+      color: rgba(45, 66, 82, 0.45);
+    }
+  }
+
+  button {
+    margin-top: 0.5rem;
+    padding: 17px 20px;
+
+    border: 0;
+    background-color: palette.$PURPLE;
+    color: #FFFFFF;
+    font: 700 16px palette.$FONT-SERIF;
+
+    cursor: pointer;
+  }
+
+  @include util.phone {
+    margin: 3rem 1rem;
+    padding: 1.75rem 1.5rem 2rem;
+  }
+}
+
+// ---------- Profil ----------
+// (ProfileView : .profil, .title, .intro, .infos, .cards, .logout, .btn)
+
+.profil {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+
+  .title {
+    margin-bottom: 2rem;
+
+    font-size: clamp(38px, 4vw, 55px);
+    letter-spacing: -0.03em;
+    text-align: center;
+  }
+
+  .intro {
+    margin-bottom: 2.5rem;
+    text-align: center;
+
+    h2 {
+      font-size: 28px;
+    }
+
+    p {
+      color: palette.$TEXT-DIM;
+      font-size: 13px;
+    }
+  }
+
+  .infos {
+    padding: 0;
+
+    > h3 {
+      margin-bottom: 1.25rem;
+
+      color: palette.$BRASS;
+      font-family: palette.$SHELL;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+
+    li {
+      @include util.paper;
+
+      padding: 1.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+
+      h3 {
+        margin-bottom: 0.5rem;
+
+        color: palette.$PURPLE;
+        font-family: palette.$SHELL;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      p {
+        font: 700 24px palette.$FONT-HAND;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  .logout {
+    margin-top: 2.5rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .btn {
+    padding: 0.9rem 1.75rem;
+
+    border: 1px solid palette.$PURPLE-LIGHT;
+    background-color: palette.$PURPLE;
+    color: #FFFFFF;
+    font: 700 16px palette.$FONT-SERIF;
+    text-decoration: none;
+
+    transition: filter 0.2s;
+    &:hover {
+      filter: brightness(1.12);
+    }
+  }
+
+  .logout .btn[href="/delete-account"] {
+    border-color: palette.$ALERT;
+    background-color: transparent;
+    color: palette.$ALERT;
+  }
+}
+
+// ---------- Suppression de compte ----------
+// (DeleteAccountView : .delete-account)
+
+.delete-account {
+  @include util.paper;
+
+  max-width: 560px;
+  margin: 5rem auto;
+  padding: 2.5rem 3rem 2.75rem;
+
+  border-left: 11px solid #4B281E;
+  box-shadow: -15px 22px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(30px, 4vw, 40px);
+  }
+
+  p {
+    margin-bottom: 0.75rem;
+    font-size: 14px;
+  }
+
+  strong {
+    color: #8E1B12;
+  }
+
+  form {
+    margin: 1.5rem 0 1rem;
+  }
+
+  button {
+    padding: 0.9rem 1.75rem;
+
+    border: 1px solid palette.$ALERT;
+    background-color: #8E1B12;
+    color: #FFFFFF;
+    font: 700 16px palette.$FONT-SERIF;
+
+    cursor: pointer;
+  }
+
+  a {
+    color: palette.$PURPLE;
+    font-weight: bold;
+  }
+
+  @include util.phone {
+    margin: 3rem 1rem;
+    padding: 1.75rem 1.5rem 2rem;
+  }
 }

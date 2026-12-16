@@ -16,8 +16,6 @@ use App\Core\Router;
 // Charger automatiquement les classes
 require_once '../src/App/Core/Autoloader.php';
 
-require_once __DIR__ . '/../vendor/autoload.php';
-
 // Initialisation du site
 Init::init(dirname(__DIR__), dirname(__DIR__) . '/.env');
 

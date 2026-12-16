@@ -1,7 +1,12 @@
+@use "palette";
+
 /// _util.scss
 ///
 /// Scripts divers
 ///
+/// @author Manal BARTAL
+/// @author Kawthar CHAIB EDDOUR
+/// @author Gabriel GOUIN
 /// @author Alexandre SBEGHEN
 
 // Détecter l'utilsation d'un téléphone
@@ -9,4 +14,29 @@
   @media (max-width: 768px) {
     @content;
   }
+}
+
+// Tablette : la maquette passe en une colonne à 900px
+// (menu de navigation remplacé par le menu burger)
+@mixin tablet {
+  @media (max-width: 900px) {
+    @content;
+  }
+}
+
+// Petit téléphone : ajustements de taille de la maquette
+@mixin phone {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+// Texture « papier » de la maquette (lettre, cartes, formulaires)
+@mixin paper {
+  color: palette.$INK;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 18% 25%, rgba(111, 73, 29, 0.12) 0 1px, transparent 2px),
+    linear-gradient(135deg, palette.$PAPER, palette.$PAPER-MID 55%, palette.$PAPER-DARK);
+  background-size: auto, 18px 21px, auto;
 }

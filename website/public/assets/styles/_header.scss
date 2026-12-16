@@ -1,0 +1,259 @@
+/// _header.scss
+///
+/// Style de l'en-tête du site (TemplateView::pageHeader) :
+/// bandeau « Étude de Maître Delacroix · Notaire » de la maquette,
+/// menu de navigation, menu burger sur mobile et lien d'évitement.
+///
+/// Les anciennes classes .navbar, .navbar__title, .navbar__list,
+/// .navbar__item et .navbar__item-link sont conservées.
+///
+/// @author Manal BARTAL
+/// @author Kawthar CHAIB EDDOUR
+/// @author Gabriel GOUIN
+/// @author Alexandre SBEGHEN
+
+@use "palette";
+@use "util";
+
+// ---------- Lien d'évitement ----------
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  z-index: 100;
+
+  padding: 0.75rem 1.25rem;
+
+  background-color: palette.$PURPLE;
+  color: #FFFFFF;
+  font-family: palette.$FONT-SERIF;
+  font-weight: 700;
+  text-decoration: none;
+
+  transform: translateY(-120%);
+  transition: transform 0.2s;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+#contenu:focus {
+  outline: none;
+}
+
+// ---------- Bandeau ----------
+
+.navbar {
+  position: relative;
+  z-index: 20;
+
+  min-height: 82px;
+  padding: 0 clamp(28px, 5vw, 80px);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  background:
+    linear-gradient(rgba(31, 17, 25, 0.94), rgba(41, 25, 32, 0.96)),
+    repeating-linear-gradient(93deg, transparent 0 90px, rgba(255, 255, 255, 0.03) 92px 94px);
+  border-bottom: 1px solid palette.$BRASS-DARK;
+  box-shadow:
+    0 4px 0 palette.$NIGHT-DEEP,
+    0 6px 0 rgba(199, 154, 69, 0.65),
+    0 12px 25px rgba(0, 0, 0, 0.3);
+
+  font-family: palette.$FONT-TYPE;
+
+  // Marque : pastille « MD » + nom de l'étude
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: palette.$BRAND;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+
+    i {
+      color: palette.$BRASS;
+      font-style: normal;
+    }
+  }
+
+  &__brand-mark {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid palette.$BRASS;
+    border-radius: 50%;
+    outline: 1px solid rgba(199, 154, 69, 0.4);
+    outline-offset: 3px;
+
+    color: palette.$BRASS;
+    font-family: palette.$FONT-SERIF;
+    font-size: 11px;
+  }
+
+  // Ancien titre : conservé au cas où une page l'utiliserait encore
+  &__title {
+    color: palette.$BRAND;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  // ---------- Menu burger (mobile uniquement) ----------
+
+  &__toggle {
+    display: none;
+
+    width: 44px;
+    height: 44px;
+    padding: 10px 9px;
+
+    flex-direction: column;
+    justify-content: space-between;
+
+    border: 1px solid palette.$BRASS;
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  &__toggle-bar {
+    display: block;
+    height: 2px;
+    background-color: palette.$BRASS;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  // ---------- Liens ----------
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 38px;
+  }
+
+  &__item-link {
+    display: inline-block;
+    padding: 6px 0;
+
+    color: palette.$PARCHMENT-NAV;
+    font-family: palette.$SHELL;
+    font-size: 10px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+
+    transition: color 0.2s;
+    &:hover {
+      color: palette.$BRASS;
+    }
+
+    &--current {
+      color: palette.$BRASS;
+
+      &::before {
+        content: "> ";
+      }
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid palette.$BRASS;
+    outline-offset: 3px;
+  }
+
+  // ---------- Tablette et mobile ----------
+
+  @include util.tablet {
+    min-height: 68px;
+    padding: 0 20px;
+
+    &__brand {
+      font-size: 10px;
+    }
+
+    &__brand-mark {
+      width: 30px;
+      height: 30px;
+    }
+
+    &__toggle {
+      display: flex;
+    }
+
+    &__list {
+      display: none;
+
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 30;
+
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+
+      background-color: palette.$WOOD-HEADER;
+      border-bottom: 1px solid palette.$BRASS-DARK;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+
+      // Ouvert par template.js
+      &--open {
+        display: flex;
+      }
+    }
+
+    &__item-link {
+      display: block;
+      padding: 16px 24px;
+
+      border-top: 1px solid rgba(199, 154, 69, 0.2);
+      font-size: 12px;
+    }
+  }
+
+  @include util.phone {
+    &__brand-name {
+      max-width: 240px;
+      line-height: 1.25;
+    }
+  }
+}
+
+// Burger ouvert : la croix
+.navbar__toggle[aria-expanded="true"] {
+  .navbar__toggle-bar:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+  }
+
+  .navbar__toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar__toggle-bar:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .navbar__toggle-bar,
+  .navbar__item-link {
+    transition: none;
+  }
+}

@@ -6,16 +6,62 @@
 /// fois le code couleur d'un élément, et permet
 /// de tout modifier facilement si nécessaire.
 ///
+/// Les couleurs reprennent celles de la maquette
+/// Figma Make « Escape Game Cybersécurité »
+/// (dossier, papier, bois, violet du sceau, laiton).
+/// Les anciens noms de variables sont conservés
+/// pour ne pas casser les styles existants :
+/// seule leur valeur change.
+///
+/// @author Manal BARTAL
+/// @author Kawthar CHAIB EDDOUR
+/// @author Gabriel GOUIN
 /// @author Alexandre SBEGHEN
 
-$BG:        #0A0B14; // Fond de page
-$SURFACE:   #13152A; // Cartes, header, blocs
-$BORDER:    #262A4A; // Bordures 1px, séparateurs
+// ---------- Variables historiques (valeurs mises à jour) ----------
 
-$TEXT:      #E6E8F5; // Texte principal
-$TEXT-DIM:  #9AA0C4; // Texte secondaire, légendes
+$BG:        #17101F; // Fond de page (avant : #0A0B14)
+$SURFACE:   #22151B; // Cartes, header, blocs (avant : #13152A)
+$BORDER:    #6E5028; // Bordures 1px, séparateurs (avant : #262A4A)
 
-$BLUE:      #3D8BFF; // Accent principal (liens, boutons)
-$VIOLET:    #9B6BFF; // Accent secondaire (tags, icônes)
-$VIOLET-DARK: #6c3ec6; // Accent secondaire (tags, icônes)
-$PINK:      #FF4FD8; // Accent rare (hover, alertes, CTA)
+$TEXT:      #F4EAD5; // Texte principal (avant : #E6E8F5)
+$TEXT-DIM:  #AA98A1; // Texte secondaire, légendes (avant : #9AA0C4)
+
+$BLUE:      #C79A45; // Liens (laiton) (avant : #3D8BFF)
+$VIOLET:    #8B5CF6; // Accent secondaire (tags, icônes) (avant : #9B6BFF)
+$VIOLET-DARK: #6D28D9; // Accent secondaire, boutons (avant : #6c3ec6)
+$PINK:      #FF5A4D; // Accent rare (hover, alertes, CTA) (avant : #FF4FD8)
+
+// ---------- Couleurs de la maquette ----------
+
+$NIGHT:        #17101F; // Fond sombre de la maquette
+$NIGHT-DEEP:   #120B10; // Ombre sous le header, trait du footer
+$WOOD:         #2A1A22; // Bois sombre
+$WOOD-HEADER:  #1F1119; // Fond du header
+$WOOD-FOOTER:  #22141B; // Fond du footer
+
+$PARCHMENT:    #F4EAD5; // Texte clair sur fond sombre
+$PARCHMENT-NAV:#E7D8BD; // Liens de navigation
+$BRAND:        #EADAB9; // Nom de l'étude dans le header
+$QUOTE:        #DDCDB4; // Citation du footer
+
+$INK:          #2B1D14; // Texte sur papier
+$PAPER:        #EFE3C8; // Papier (lettre, cartes, formulaires)
+$PAPER-MID:    #EADBB9; // Papier, teinte intermédiaire
+$PAPER-DARK:   #DCCAA0; // Papier, teinte foncée
+$PAPER-LIGHT:  #F8EBCE; // Reflet du papier
+
+$PURPLE:       #6D28D9; // Violet du sceau d'Odile
+$PURPLE-LIGHT: #8B5CF6; // Violet clair (dégradés)
+$BRASS:        #C79A45; // Laiton (cadres, numéros, index)
+$BRASS-DARK:   #6E5028; // Laiton sombre (bordures)
+$TERMINAL:     #7DFFB2; // Vert terminal de Gaston
+$ALERT:        #FF5A4D; // Rouge d'alerte (chrono, erreurs, source compromise)
+$SUCCESS:      #7DFFB2; // Messages de succès
+
+// ---------- Polices de la maquette (déclarées dans fonts.scss) ----------
+
+$FONT-SERIF: "Playfair Display", Georgia, serif;       // titres
+$FONT-TYPE:  "Special Elite", "Courier New", monospace; // texte « machine à écrire »
+$SHELL:      "IBM Plex Mono", monospace;              // terminal, navigation
+$FONT-HAND:  "Caveat", "Segoe Script", cursive;       // annotations manuscrites
